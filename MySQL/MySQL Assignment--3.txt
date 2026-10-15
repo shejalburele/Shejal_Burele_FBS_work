@@ -1,0 +1,81 @@
+MySQL Assignment--3
+
+Q1)
+	create database assignment_3;
+	use assignment_3;
+	
+	create table employee
+    	(employee_id int,first_name varchar(20),last_name varchar(20),job_id int,salary  	decimal(10,2),manager_id int,department_id int);
+
+	insert into employee
+    	values(100,steven,king,1,24000,200,10),
+	(101,"neena","kochhar",2,17000,200,10),
+    	(102,"lex","de haan",2,17000,200,10),
+    	(103,"alexander","hunold",3,9000,103,60),
+  	(104,"bruce","ernst",3,6000,103,60),
+    	(105,"david","austin",3,4800,103,60),
+    	(106,"valli","pataballa",3,4800,103,60),
+    	(107,"diana","lorentz",3,4200,114,30),
+    	(108,"nancy","greenberg",4,12000,145,80),
+    	(109,"daniel","faviet",4,9000,145,80);
+
+Q2)
+	create table departments
+    	(departmet_id int,department_name varchar(20),manager_id int,location_id int);
+
+	insert into departments
+    	values(10,"administration",200,1700),
+    	(20,"marketing",201,1800),
+    	(30,"purchasing",114,1700),
+    	(60,"IT",103,1400),
+    	(80,"sales",145,2500);
+
+Q3)
+	create table job
+    	(job_id int primary key, job_title varchar(20), min_salary decimal(7,2), max_salary 	decimal(7,2));
+
+	insert into job
+    	values(1,"president",20000,40000);
+Q4)
+	update employee
+    	set salary=salary + (10/100 * salary);
+
+Q5)
+	update employee
+     	set email="not available"
+    	where department_id=80 and commission_pct<0.20;
+
+Q6)
+	update employee
+    	set email="not available"
+   	where department_id=(select department_id from departments where 	department_name="purchasing");
+
+Q7)
+	 update employee
+    	set email="not available" , commission_pct=0.10;
+
+Q8)
+	update employee
+    	set salary=salary + 2000
+        where department_id=60;
+
+Q9)
+	delete from employee
+    	where salary<5000;
+	
+
+Q10)
+	insert into employee
+    	values(110,"shejal","burele",2,15000,200,30,0.20,"shejal@gmail.com");
+
+Q11)
+	update employee
+    	set manager_id=300
+   	where department_id=80;
+
+Q12)
+	delete from employee
+    	where department_id=20;
+
+	
+	
